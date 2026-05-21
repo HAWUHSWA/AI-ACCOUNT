@@ -1,0 +1,12 @@
+{
+  "name": "chatAI",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  },
+  "cloudfunction-config": {
+    "timeout": 60,
+    "memorySize": 256
+  }
+}

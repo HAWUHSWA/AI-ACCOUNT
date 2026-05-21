@@ -1,0 +1,19 @@
+page {
+  background: #fffdf7;
+  color: #27353d;
+  font-size: 28rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  border: 1rpx solid #f3edd7;
+  box-shadow: 0 8rpx 20rpx rgba(153, 214, 234, 0.2);
+}
+
+.btn-primary {
+  background: #f9dc5c;
+  color: #3f3a24;
+  border: 0;
+  border-radius: 999rpx;
+}

@@ -1,0 +1,227 @@
+.container {
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  background: #fffdf7;
+}
+
+.filter-card,
+.total-card,
+.chart-card {
+  padding: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.filter-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.picker-item {
+  background: #fff8dc;
+  border: 1rpx solid #efe2a7;
+  border-radius: 999rpx;
+  padding: 12rpx 20rpx;
+  color: #2a5871;
+}
+
+.total-card {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: linear-gradient(135deg, #f9dc5c 0%, #f5c758 100%);
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.total-content {
+  font-size: 28rpx;
+  color: #2a5871;
+  font-weight: 600;
+}
+
+.title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+  color: #2a5871;
+}
+
+ec-canvas {
+  width: 100%;
+  height: 420rpx;
+  display: block;
+}
+
+.empty {
+  height: 240rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8e9ca4;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #a0a0a0;
+  text-align: center;
+  margin-bottom: 32rpx;
+}
+
+.empty-btn {
+  background: #99d6ea;
+  color: #23495d;
+  font-size: 26rpx;
+  padding: 16rpx 40rpx;
+  border-radius: 40rpx;
+  font-weight: 600;
+}
+
+.calendar-card {
+  padding: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.month-calendar {
+  padding: 12rpx 8rpx;
+}
+
+.week-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+  padding: 0 10rpx;
+}
+
+.week-day {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  color: #8e9ca4;
+  font-weight: 600;
+}
+
+.calendar-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.calendar-week {
+  display: flex;
+  justify-content: space-between;
+  gap: 8rpx;
+}
+
+.calendar-day {
+  flex: 1;
+  height: 80rpx;
+  background: #fff;
+  border: 1rpx solid #efe2a7;
+  border-radius: 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rpx;
+  gap: 6rpx;
+}
+
+.calendar-day.empty {
+  background: transparent;
+  border: none;
+}
+
+.calendar-day:not(.empty):not(.has-data) {
+  background: transparent;
+  border: none;
+}
+
+.calendar-day.has-data {
+  background: #fff8de;
+}
+
+.calendar-day.income .day-amount {
+  color: #52c41a;
+}
+
+.calendar-day.expense .day-amount {
+  color: #E67E22;
+}
+
+.day-number {
+  font-size: 28rpx;
+  color: #2a5871;
+  font-weight: 600;
+}
+
+.day-amount {
+  font-size: 20rpx;
+  font-weight: 500;
+}
+
+.year-calendar {
+  padding: 12rpx;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+
+.month-card {
+  min-height: 100rpx;
+  background: #fff;
+  border: 1rpx solid #efe2a7;
+  border-radius: 12rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx;
+  gap: 6rpx;
+}
+
+.month-card:not(.has-data) {
+  background: transparent;
+  border: none;
+}
+
+.month-card.has-data {
+  background: #fff8de;
+}
+
+.month-card.income .month-amount {
+  color: #52c41a;
+}
+
+.month-card.expense .month-amount {
+  color: #E67E22;
+}
+
+.month-label {
+  font-size: 24rpx;
+  color: #2a5871;
+  font-weight: 600;
+}
+
+.month-amount {
+  font-size: 22rpx;
+  font-weight: 500;
+}

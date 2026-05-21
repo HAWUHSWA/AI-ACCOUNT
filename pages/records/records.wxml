@@ -1,0 +1,51 @@
+<view class="container">
+  <!-- 空状态提示 -->
+  <view class="empty-state" wx:if="{{groupedBills.length === 0}}">
+    <text class="empty-icon">📒</text>
+    <text class="empty-text">暂无账单记录，快去记一笔吧~</text>
+    <view class="empty-btn" bindtap="goToChat">去记账</view>
+  </view>
+  
+  <!-- 账单列表 -->
+  <block wx:for="{{groupedBills}}" wx:key="day" wx:if="{{groupedBills.length > 0}}">
+    <view class="group-title">{{item.day}}</view>
+    <block wx:for="{{item.items}}" wx:key="_id">
+      <view
+        class="swipe-wrap"
+        data-id="{{item._id}}"
+        bindtouchstart="onTouchStart"
+        bindtouchmove="onTouchMove"
+        bindtouchend="onTouchEnd"
+      >
+        <view class="actions">
+          <view class="action del" data-id="{{item._id}}" catchtap="onDeleteBill">删除</view>
+        </view>
+        <view
+          class="bill card"
+          data-id="{{item._id}}"
+          data-index="{{index}}"
+          style="transform: translateX({{item.offset}}rpx);"
+          catchtap="onEditBill"
+        >
+          <view>
+            <view>{{item.note || item.category}}</view>
+            <view class="meta">{{item.categoryIcon}} {{item.category}}</view>
+          </view>
+          <text class="{{item.type === 'expense' ? 'expense' : 'income'}}">
+            {{item.type === 'expense' ? '-' : '+'}}¥{{item.amount}}
+          </text>
+        </view>
+      </view>
+    </block>
+  </block>
+  
+  <!-- 悬浮新增按钮 -->
+  <view class="fab-add" bindtap="onAddBill">+</view>
+</view>
+
+<edit-bill-modal 
+  visible="{{showEditModal}}" 
+  billData="{{editingBill}}"
+  bind:cancel="onEditCancel"
+  bind:confirm="onEditConfirm"
+/>

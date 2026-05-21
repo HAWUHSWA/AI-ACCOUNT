@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "记录",
+  "usingComponents": {
+    "edit-bill-modal": "/components/edit-bill-modal/edit-bill-modal"
+  },
+  "navigationBarBackgroundColor": "#f9dc5c",
+  "navigationBarTextStyle": "black"
+}

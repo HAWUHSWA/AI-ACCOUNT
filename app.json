@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/statistics/statistics",
+    "pages/records/records"
+  ],
+  "window": {
+    "navigationBarTitleText": "AI记账本",
+    "navigationBarBackgroundColor": "#f9dc5c",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fffdf7",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#7f8b91",
+    "selectedColor": "#2a5871",
+    "backgroundColor": "#fffdf7",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "对话",
+        "iconPath": "assets/tabbar/chat.png",
+        "selectedIconPath": "assets/tabbar/chat-active.png"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "账单",
+        "iconPath": "assets/tabbar/record.png",
+        "selectedIconPath": "assets/tabbar/record-active.png"
+      },
+      {
+        "pagePath": "pages/statistics/statistics",
+        "text": "统计",
+        "iconPath": "assets/tabbar/stats.png",
+        "selectedIconPath": "assets/tabbar/stats-active.png"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

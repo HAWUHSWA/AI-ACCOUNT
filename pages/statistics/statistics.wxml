@@ -1,0 +1,77 @@
+<view class="container">
+  <view class="card filter-card">
+    <picker mode="selector" range="{{modeOptions}}" range-key="label" value="{{modeIndex}}" bindchange="onModeChange">
+      <view class="picker-item">周期：{{modeOptions[modeIndex].label}}</view>
+    </picker>
+    <picker mode="selector" range="{{typeOptions}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="picker-item">类型：{{typeOptions[typeIndex].label}}</view>
+    </picker>
+    <picker mode="date" fields="{{dateFields}}" value="{{pickerDate}}" bindchange="onDateChange">
+      <view class="picker-item">{{pickerLabel}}</view>
+    </picker>
+  </view>
+
+  <view class="card total-card">
+    <view class="total-content">{{typeOptions[typeIndex].label}}总额（元）：{{totalAmount}}</view>
+  </view>
+
+  <view class="card chart-card">
+    <view class="title">{{typeOptions[typeIndex].label}}分类占比</view>
+    <view wx:if="{{!hasData}}" class="empty-state">
+      <text class="empty-icon">📊</text>
+      <text class="empty-text">暂无数据，快去记几笔再来看分析吧~</text>
+      <view class="empty-btn" bindtap="goToChat">去记账</view>
+    </view>
+    <ec-canvas wx:else id="pieChart" canvas-id="pieChart" ec="{{ pieEc }}"></ec-canvas>
+  </view>
+
+  <view class="card chart-card">
+    <view class="title">{{typeOptions[typeIndex].label}}趋势</view>
+    <view wx:if="{{!hasData}}" class="empty-state">
+      <text class="empty-icon">📈</text>
+      <text class="empty-text">暂无数据，快去记几笔再来看分析吧~</text>
+      <view class="empty-btn" bindtap="goToChat">去记账</view>
+    </view>
+    <ec-canvas wx:else id="lineChart" canvas-id="lineChart" ec="{{ lineEc }}"></ec-canvas>
+  </view>
+
+  <view class="card calendar-card">
+    <view class="title">{{typeOptions[typeIndex].label}}日历</view>
+    <view wx:if="{{!hasData}}" class="empty-state">
+      <text class="empty-icon">📅</text>
+      <text class="empty-text">暂无数据，快去记几笔再来看分析吧~</text>
+      <view class="empty-btn" bindtap="goToChat">去记账</view>
+    </view>
+    <view wx:else>
+      <view wx:if="{{modeOptions[modeIndex].value === 'month'}}" class="month-calendar">
+        <view class="week-header">
+          <view class="week-day">日</view>
+          <view class="week-day">一</view>
+          <view class="week-day">二</view>
+          <view class="week-day">三</view>
+          <view class="week-day">四</view>
+          <view class="week-day">五</view>
+          <view class="week-day">六</view>
+        </view>
+        <view class="calendar-grid">
+          <view wx:for="{{calendarData}}" wx:for-item="week" wx:key="index" class="calendar-week">
+            <view wx:for="{{week}}" wx:for-item="day" wx:key="index"
+              class="calendar-day {{day.hasData ? 'has-data' : ''}} {{typeOptions[typeIndex].value === 'income' ? 'income' : 'expense'}} {{day.isEmpty ? 'empty' : ''}}">
+              <view wx:if="{{!day.isEmpty}}" class="day-number">{{day.day}}</view>
+              <view wx:if="{{day.hasData}}" class="day-amount">{{day.amountText}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="year-calendar">
+        <view class="month-grid">
+          <view wx:for="{{monthCards}}" wx:key="month"
+            class="month-card {{item.hasData ? 'has-data' : ''}} {{typeOptions[typeIndex].value === 'income' ? 'income' : 'expense'}}">
+            <view class="month-label">{{item.month < 10 ? '0' + item.month : item.month}}月</view>
+            <view wx:if="{{item.hasData}}" class="month-amount">{{item.amountText}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

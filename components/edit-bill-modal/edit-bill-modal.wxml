@@ -1,0 +1,94 @@
+<view class="modal-mask" wx:if="{{visible}}" bindtap="onCancel">
+  <view class="modal-container" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">{{isEditMode ? '编辑账单' : '新增账单'}}</text>
+    </view>
+    
+    <view class="modal-body">
+      <!-- 账单类型 -->
+      <view class="form-item">
+        <text class="form-label">账单类型</text>
+        <view class="type-selector">
+          <view 
+            class="type-option {{formData.type === 'expense' ? 'active' : ''}}"
+            bindtap="onTypeChange"
+            data-type="expense"
+          >
+            <text>支出</text>
+          </view>
+          <view 
+            class="type-option {{formData.type === 'income' ? 'active' : ''}}"
+            bindtap="onTypeChange"
+            data-type="income"
+          >
+            <text>收入</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 日期 -->
+      <view class="form-item">
+        <text class="form-label">日期</text>
+        <picker 
+          mode="date" 
+          value="{{formData.date}}"
+          bindchange="onDateChange"
+        >
+          <view class="picker-wrapper">
+            <text class="picker-text">{{formData.date || '请选择日期'}}</text>
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 金额 -->
+      <view class="form-item">
+        <text class="form-label">金额</text>
+        <view class="amount-input-wrapper">
+          <text class="currency-symbol">¥</text>
+          <input 
+            class="amount-input"
+            type="digit"
+            placeholder="0.00"
+            value="{{formData.amount}}"
+            bindinput="onAmountInput"
+          />
+        </view>
+      </view>
+      
+      <!-- 类别 -->
+      <view class="form-item">
+        <text class="form-label">类别</text>
+        <picker 
+          mode="selector" 
+          range="{{categoryOptions}}" 
+          range-key="label"
+          value="{{categoryIndex}}"
+          bindchange="onCategoryChange"
+        >
+          <view class="picker-wrapper">
+            <text class="picker-text">{{categoryOptions[categoryIndex].label}}</text>
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 备注 -->
+      <view class="form-item">
+        <text class="form-label">备注</text>
+        <textarea 
+          class="note-input"
+          placeholder="请输入备注"
+          value="{{formData.note}}"
+          bindinput="onNoteInput"
+          maxlength="100"
+        />
+      </view>
+    </view>
+    
+    <view class="modal-footer">
+      <view class="btn cancel" bindtap="onCancel">取消</view>
+      <view class="btn confirm" bindtap="onConfirm">确定</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,168 @@
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-container {
+  width: 85%;
+  max-width: 600rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-header {
+  padding: 32rpx 0;
+  text-align: center;
+  border-bottom: 1rpx solid #efe8cd;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2a5871;
+}
+
+.modal-body {
+  padding: 32rpx;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.form-item {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #7f8b91;
+  margin-bottom: 16rpx;
+}
+
+.type-selector {
+  display: flex;
+  gap: 20rpx;
+}
+
+.type-option {
+  flex: 1;
+  height: 60rpx;
+  border: 2rpx solid #d8edf5;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #7f8b91;
+  transition: all 0.3s ease;
+}
+
+.type-option.active {
+  background: #99d6ea;
+  border-color: #99d6ea;
+  color: #23495d;
+  font-weight: 600;
+}
+
+.amount-input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 2rpx solid #d8edf5;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  background: #ffffff;
+}
+
+.currency-symbol {
+  font-size: 32rpx;
+  color: #7f8b91;
+  margin-right: 12rpx;
+}
+
+.amount-input {
+  flex: 1;
+  font-size: 32rpx;
+  color: #2a5871;
+}
+
+.picker-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2rpx solid #d8edf5;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  background: #ffffff;
+}
+
+.picker-text {
+  font-size: 28rpx;
+  color: #2a5871;
+}
+
+.picker-arrow {
+  font-size: 20rpx;
+  color: #7f8b91;
+}
+
+.note-input {
+  width: 100%;
+  min-height: 120rpx;
+  border: 2rpx solid #d8edf5;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  color: #2a5871;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.modal-footer {
+  display: flex;
+  border-top: 1rpx solid #efe8cd;
+}
+
+.btn {
+  flex: 1;
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn.cancel {
+  background: #f9dc5c;
+  color: #3e3720;
+}
+
+.btn.confirm {
+  background: #99d6ea;
+  color: #23495d;
+}
+
+.btn:active {
+  opacity: 0.8;
+}
